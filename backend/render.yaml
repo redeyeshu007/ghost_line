@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: ghost-line-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /
+    envVars:
+      - key: GHOSTLINE_JWT_SECRET
+        generateValue: true
+      - key: GHOSTLINE_CORS_ORIGINS
+        value: https://ghost-line.vercel.app,http://localhost:5173
+      - key: FIREBASE_ENABLED
+        value: "false"
+      - key: EMOTION_PROVIDER
+        value: internal
